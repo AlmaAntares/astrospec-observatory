@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>ASTROSPEC | Astronomical Spectroscopy Observatory</title>
+<style>
+:root{--bg:#07111f;--panel:#0d1b2c;--panel2:#102238;--line:#20364d;--text:#e8f0f8;--muted:#8ea4bb;--cyan:#68d9df;--blue:#78a9ff;--gold:#e8c77c;--green:#8bd5b4;--red:#ff9d9d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 78% -15%,#173552 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--cyan);text-decoration:none}.wrap{width:min(1180px,calc(100% - 36px));margin:auto}
+header{border-bottom:1px solid rgba(142,164,187,.16);background:rgba(7,17,31,.84);backdrop-filter:blur(14px);position:sticky;top:0;z-index:5}
+.nav{height:66px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:.16em}.brandmark{width:31px;height:31px;border:1px solid #4e94a8;border-radius:50%;display:grid;place-items:center;color:var(--cyan);font-size:17px;box-shadow:0 0 20px #68d9df20}.brand small{display:block;letter-spacing:.14em;color:var(--muted);font-size:9px;font-weight:500;margin-top:-3px}.navlinks{display:flex;gap:22px;color:var(--muted);font-size:13px}
+.hero{padding:68px 0 48px;display:grid;grid-template-columns:1.45fr .8fr;gap:42px;align-items:center}.eyebrow{font-size:11px;letter-spacing:.22em;color:var(--cyan);text-transform:uppercase}.hero h1{font-size:clamp(38px,6vw,66px);letter-spacing:-.045em;line-height:1.05;margin:14px 0 18px}.hero h1 span{color:var(--cyan)}.hero p{max-width:680px;color:#a9bbcc;font-size:16px}.hero-card{background:linear-gradient(145deg,#10253b,#0a1726);border:1px solid var(--line);border-radius:15px;padding:22px;position:relative;overflow:hidden}.hero-card:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;border:1px solid #68d9df38;right:-70px;top:-70px;box-shadow:0 0 0 22px #68d9df09,0 0 0 48px #68d9df06}.hero-stat{font-size:32px;font-weight:700;color:var(--cyan)}.hero-card p{font-size:12px;color:var(--muted);margin:4px 0}.statrow{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:13px;margin-top:15px;font-size:12px;color:var(--muted)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:22px 0 15px}.section-head h2{font-size:21px;margin:0;letter-spacing:-.02em}.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.workspace{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px;margin-bottom:50px}.panel{background:linear-gradient(180deg,#0e1c2d,#0b1725);border:1px solid var(--line);border-radius:13px;padding:19px;min-width:0}.panel h3{font-size:14px;margin:0 0 15px}.field{margin:0 0 17px}.field label{display:flex;justify-content:space-between;gap:10px;color:#b4c4d3;font-size:12px;margin-bottom:7px}.field output{color:var(--cyan);font-variant-numeric:tabular-nums}select,input[type=number],input[type=file]{width:100%;background:#091523;border:1px solid #294058;color:var(--text);border-radius:7px;padding:10px 11px;font:inherit;font-size:13px}input[type=range]{width:100%;accent-color:var(--cyan)}.hint{font-size:11px;color:var(--muted);margin-top:7px}.button{border:1px solid #3f7785;background:#143243;color:#dffbfa;border-radius:7px;padding:9px 12px;font-size:12px;cursor:pointer}.button:hover{background:#1a4654}.button.secondary{border-color:#30465c;background:#101f30;color:#b6c7d8}.bands{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}.band{border:1px solid var(--line);border-radius:8px;padding:10px 11px;background:#0a1725;color:var(--muted);text-align:left;cursor:pointer}.band strong{display:block;color:var(--text);font-size:12px}.band span{font-size:10px}.band.active{border-color:#4b9ba5;background:#10313b;box-shadow:inset 0 0 0 1px #4b9ba533}.chartbox{border:1px solid #20374b;background:#081421;border-radius:10px;padding:12px 12px 4px}.charttop{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:5px}.charttop strong{font-size:13px}.charttop span{font-size:10px;color:var(--muted)}svg{width:100%;height:auto;display:block}.axis{stroke:#547086;stroke-width:1}.gridline{stroke:#21384d;stroke-width:1;stroke-dasharray:3 5}.tick{fill:#88a0b5;font-size:10px}.curve{fill:none;stroke:#68d9df;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.area{fill:url(#fade)}.marker{stroke:#e8c77c;stroke-width:1.3;stroke-dasharray:4 4}.legend{display:flex;flex-wrap:wrap;gap:15px;color:var(--muted);font-size:10px;padding:9px 3px 4px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cyan);margin-right:5px}.dot.gold{background:var(--gold)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}.metric{background:#0a1725;border:1px solid #20364b;border-radius:8px;padding:11px}.metric small{display:block;color:var(--muted);font-size:10px}.metric b{font-size:15px;color:#e7f3fb;font-variant-numeric:tabular-nums}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 50px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #20364b;white-space:nowrap}th{color:#91a8bd;font-weight:600}td{color:#d5e1eb}.tag{font-size:10px;border:1px solid #315369;border-radius:20px;padding:2px 7px;color:#9edfe0}
+.notice{border-left:2px solid var(--gold);padding:10px 13px;background:#1c2022;color:#c7c4b8;border-radius:0 7px 7px 0;font-size:11px;margin-top:13px}.uploadrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.uploadrow input{flex:1;min-width:170px}footer{border-top:1px solid #1e3348;padding:22px 0 30px;color:#738ba1;font-size:11px;display:flex;justify-content:space-between;gap:18px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:48px}.hero-card{max-width:460px}.workspace{grid-template-columns:1fr}.lower{grid-template-columns:1fr}.navlinks{gap:12px}.navlinks a:nth-child(2){display:none}}
+@media(max-width:480px){.wrap{width:min(100% - 24px,1180px)}.nav{height:58px}.brand{font-size:13px}.navlinks{font-size:11px}.hero h1{font-size:40px}.bands{grid-template-columns:repeat(2,1fr)}.metrics{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="brand"><div class="brandmark">✳</div><div>ASTROSPEC<small>ASTRONOMICAL SPECTROSCOPY OBSERVATORY</small></div></div>
+  <nav class="navlinks"><a href="#workspace">分析工作台</a><a href="#references">谱线数据库</a><a href="#about">项目说明</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+  <div><div class="eyebrow">A MULTI-WAVELENGTH SPECTROSCOPY EXPLORER</div>
+    <h1>Read the universe<br>through <span>light.</span></h1>
+    <p>面向天文光谱学习与数据探索的交互式工作台。切换观测波段、调整物理参数、识别典型谱线，并导入本地 CSV 光谱数据进行初步可视化。</p>
+  </div>
+  <div class="hero-card"><div class="eyebrow">OBSERVING WINDOWS</div><div class="hero-stat">4 BANDS</div><p>Optical · Infrared · Radio · X-ray</p><div class="statrow"><span>Interactive spectral model</span><span>v0.1.0</span></div><div class="statrow"><span>Local CSV visualization</span><span>Enabled</span></div></div>
+</section>
+
+<div id="workspace" class="section-head"><div><h2>光谱分析工作台</h2><p>选择波段与天体模型，观察参数变化对示意光谱的影响。</p></div><span class="tag">SYNTHETIC DEMO DATA</span></div>
+<section class="workspace">
+  <aside class="panel">
+    <h3>观测参数 / PARAMETERS</h3>
+    <div class="field"><label for="objectType">天体模型 <span>OBJECT</span></label><select id="objectType"><option value="star">恒星 · Stellar continuum</option><option value="nebula">电离气体云 · H II region</option><option value="galaxy">星系 · Galaxy spectrum</option></select></div>
+    <div class="field"><label for="temperature">有效温度 <output id="tempOut">8500 K</output></label><input id="temperature" type="range" min="3000" max="30000" step="100" value="8500"></div>
+    <div class="field"><label for="redshift">红移 z <output id="zOut">0.000</output></label><input id="redshift" type="range" min="0" max="1" step="0.001" value="0"></div>
+    <div class="field"><label for="strength">谱线强度 <output id="strengthOut">65%</output></label><input id="strength" type="range" min="10" max="100" step="1" value="65"></div>
+    <button class="button" id="resetBtn" type="button">恢复默认参数</button>
+    <div class="notice">当前曲线由程序生成，仅用于交互演示和概念学习，不代表真实望远镜观测结果。</div>
+  </aside>
+  <div class="panel">
+    <h3>波段选择 / SPECTRAL REGIME</h3>
+    <div class="bands">
+      <button class="band active" data-band="optical"><strong>光学</strong><span>380–750 nm</span></button>
+      <button class="band" data-band="infrared"><strong>红外</strong><span>0.9–2.5 μm</span></button>
+      <button class="band" data-band="radio"><strong>射电</strong><span>1300–1500 MHz</span></button>
+      <button class="band" data-band="xray"><strong>X 射线</strong><span>1–10 keV</span></button>
+    </div>
+    <div class="chartbox">
+      <div class="charttop"><strong id="chartTitle">Optical spectrum · Flux density</strong><span id="chartRange">Wavelength (nm)</span></div>
+      <svg id="plot" viewBox="0 0 760 330" role="img" aria-label="示意光谱图">
+        <defs><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#68d9df" stop-opacity=".25"/><stop offset="1" stop-color="#68d9df" stop-opacity="0"/></linearGradient></defs>
+        <g id="grid"></g><path id="area" class="area"></path><path id="curve" class="curve"></path><g id="markers"></g><g id="labels"></g>
+      </svg>
+    </div>
+    <div class="legend"><span><i class="dot"></i>合成光谱 / Synthetic spectrum</span><span><i class="dot gold"></i>典型谱线位置 / Reference lines</span></div>
+    <div class="metrics">
+      <div class="metric"><small>模型红移</small><b id="metricZ">z = 0.000</b></div>
+      <div class="metric"><small>低红移速度近似</small><b id="metricV">0 km/s</b></div>
+      <div class="metric"><small>采样点数</small><b id="metricN">361</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="lower">
+  <div class="panel"><h3>数据导入 / IMPORT SPECTRUM</h3><p class="hint">支持两列 CSV：第一列为波长或频率（横轴），第二列为流量（纵轴）。可包含表头；文件仅在本地浏览器中读取。</p>
+    <div class="uploadrow"><input id="csvFile" type="file" accept=".csv,text/csv"><button class="button secondary" id="clearCsv" type="button">清除导入</button></div>
+    <p class="hint" id="csvStatus">尚未导入文件。导入后会以本地数据替换当前示意曲线。</p>
+    <div class="notice">此版本仅做基础 CSV 读取与绘图；尚未实现 FITS 文件解析、波长定标、仪器响应校正、背景扣除或不确定度传播。</div>
+  </div>
+  <div class="panel"><h3>红移计算 / REDSHIFT</h3><p class="hint">对低红移情形，使用 v ≈ cz 作为非相对论近似。高红移天体不应直接将该结果解释为精确退行速度。</p>
+    <div class="metrics"><div class="metric"><small>静止波长 λ₀</small><b>656.28 nm</b></div><div class="metric"><small>观测波长 λobs</small><b id="lambdaObs">656.28 nm</b></div><div class="metric"><small>近似速度</small><b id="velocity">0 km/s</b></div></div>
+    <p class="hint" style="margin-top:13px">关系式：z = (λobs − λ₀) / λ₀；低红移时 v ≈ cz，c = 299,792.458 km/s。</p>
+  </div>
+</section>
+
+<section id="references" class="panel" style="margin-bottom:50px">
+  <div class="section-head"><div><h2>典型谱线参考</h2><p>常见天文谱线与特征位置（示例数据，供入门查阅）。</p></div><span class="tag">REFERENCE TABLE</span></div>
+  <div class="tablewrap"><table><thead><tr><th>谱线 / 特征</th><th>波段</th><th>静止位置</th><th>常见物理关联</th></tr></thead><tbody>
+    <tr><td>Lyα</td><td>紫外</td><td>121.567 nm</td><td>中性氢跃迁；高红移星系研究</td></tr>
+    <tr><td>Hβ</td><td>可见光</td><td>486.13 nm</td><td>氢 Balmer 系列</td></tr>
+    <tr><td>[O III]</td><td>可见光</td><td>500.684 nm</td><td>电离氧；电离气体区</td></tr>
+    <tr><td>Hα</td><td>可见光</td><td>656.281 nm</td><td>氢 Balmer 系列；恒星形成区</td></tr>
+    <tr><td>Paα</td><td>近红外</td><td>1.8751 μm</td><td>氢 Paschen 系列</td></tr>
+    <tr><td>H I 21 cm</td><td>射电</td><td>1420.4058 MHz</td><td>中性氢超精细结构跃迁</td></tr>
+    <tr><td>Fe XXV</td><td>X 射线</td><td>约 6.7 keV</td><td>高温等离子体中的铁离子发射</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="about" class="panel" style="margin-bottom:48px"><h3>项目说明 / ABOUT ASTROSPEC</h3><p style="color:#a9bbcc;font-size:13px;margin-bottom:8px">ASTROSPEC 是一个面向天文光谱学入门学习与交互式数据探索的开源前端原型。项目以多波段光谱为组织框架，将谱线位置、红移概念与简单数据可视化整合到一个轻量网页中。</p><p class="hint">科学使用边界：演示曲线为合成数据；谱线位置为参考近似值。严肃科研分析应使用经过验证的观测数据、仪器标定流程、误差模型与领域软件，并核验谱线数据库来源。</p></section>
+</main>
+<footer class="wrap"><span>© 2026 ASTROSPEC Observatory · Educational prototype</span><span>Built for exploration, not precision measurement.</span></footer>
+<script>
+const $=s=>document.querySelector(s);
+const state={band:"optical",object:"star",temp:8500,z:0,strength:65,csv:null};
+const configs={
+ optical:{title:"Optical spectrum · Flux density",axis:"Wavelength (nm)",min:380,max:750,lines:[486.13,500.684,656.281],labels:["Hβ","[O III]","Hα"]},
+ infrared:{title:"Near-infrared spectrum · Flux density",axis:"Wavelength (μm)",min:.9,max:2.5,lines:[1.282,1.8751,2.166],labels:["Paβ","Paα","Brγ"]},
+ radio:{title:"Radio spectrum · Flux density",axis:"Frequency (MHz)",min:1300,max:1500,lines:[1420.4058],labels:["H I 21 cm"]},
+ xray:{title:"X-ray spectrum · Counts",axis:"Photon energy (keV)",min:1,max:10,lines:[6.7],labels:["Fe XXV"]}};
+function gauss(x,m,s){return Math.exp(-.5*((x-m)/s)**2)}
+function makeData(){
+ const c=configs[state.band],n=361,arr=[];
+ for(let i=0;i<n;i++){
+  const x=c.min+(c.max-c.min)*i/(n-1);let y;
+  if(state.band==="optical"||state.band==="infrared"){
+   const t=state.temp/8500; y=(.48+.18*Math.sin((x-c.min)/(c.max-c.min)*Math.PI))*Math.pow(t,.08);
+  }else if(state.band==="radio"){y=.24+.07*Math.cos((x-c.min)*.035)}
+  else{y=.17+.11*Math.exp(-x/5)}
+  if(state.object==="galaxy")y+=.12*Math.sin(i*.045)+.08;
+  if(state.object==="nebula")y*=.42;
+  c.lines.forEach((line,j)=>{
+   const shift=state.band==="radio"?line/(1+state.z):line*(1+state.z);
+   const width=state.band==="radio"?2.4:(state.band==="xray"?.18:(c.max-c.min)*.009);
+   const amp=(state.object==="star"?-.32:(state.object==="nebula"?.62:.36))*(state.strength/65);
+   y+=amp*gauss(x,shift,width)*(state.object==="star"?1:1);
+  });
+  y=Math.max(.035,y);arr.push({x,y});
+ }
+ return arr;
+}
+function draw(){
+ const c=configs[state.band],data=state.csv||makeData(),W=760,H=330,L=58,R=18,T=18,B=42,pw=W-L-R,ph=H-T-B;
+ const xmin=state.csv?Math.min(...data.map(d=>d.x)):c.min,xmax=state.csv?Math.max(...data.map(d=>d.x)):c.max;
+ const ymin=state.csv?Math.min(...data.map(d=>d.y)):0,ymax=state.csv?Math.max(...data.map(d=>d.y)):1.25;
+ const ylo=ymin-(ymax-ymin)*.06,yhi=ymax+(ymax-ymin)*.08;
+ const X=x=>L+(x-xmin)/(xmax-xmin||1)*pw,Y=y=>T+(1-(y-ylo)/(yhi-ylo||1))*ph;
+ $("#grid").innerHTML="";$("#labels").innerHTML="";$("#markers").innerHTML="";
+ for(let i=0;i<=4;i++){let y=T+ph*i/4,v=yhi-(yhi-ylo)*i/4;$("#grid").innerHTML+=`<line class="gridline" x1="${L}" x2="${W-R}" y1="${y}" y2="${y}"/><text class="tick" x="${L-10}" y="${y+3}" text-anchor="end">${v.toFixed(2)}</text>`}
+ $("#grid").innerHTML+=`<line class="axis" x1="${L}" x2="${L}" y1="${T}" y2="${T+ph}"/><line class="axis" x1="${L}" x2="${W-R}" y1="${T+ph}" y2="${T+ph}"/>`;
+ for(let i=0;i<=4;i++){const x=xmin+(xmax-xmin)*i/4;$("#labels").innerHTML+=`<text class="tick" x="${X(x)}" y="${H-15}" text-anchor="middle">${x.toFixed(state.band==="infrared"?2:1)}</text>`}
+ let d="";data.forEach((p,i)=>d+=(i?"L":"M")+X(p.x).toFixed(2)+","+Y(p.y).toFixed(2));
+ $("#curve").setAttribute("d",d);$("#area").setAttribute("d",d+`L${X(data[data.length-1].x)},${Y(ylo)}L${X(data[0].x)},${Y(ylo)}Z`);
+ if(!state.csv){c.lines.forEach((line,i)=>{const m=state.band==="radio"?line/(1+state.z):line*(1+state.z);if(m>=xmin&&m<=xmax){const x=X(m);$("#markers").innerHTML+=`<line class="marker" x1="${x}" x2="${x}" y1="${T}" y2="${T+ph}"/><text class="tick" fill="#e8c77c" x="${x}" y="${T+12+(i%2)*13}" text-anchor="middle">${c.labels[i]}</text>`}})}
+ $("#chartTitle").textContent=state.csv?"Imported spectrum · CSV":c.title;$("#chartRange").textContent=state.csv?"Imported x / y":c.axis;
+ $("#metricZ").textContent="z = "+state.z.toFixed(3);const vel=299792.458*state.z;$("#metricV").textContent=Math.round(vel).toLocaleString()+" km/s";$("#metricN").textContent=data.length;
+ const obs=656.281*(1+state.z);$("#lambdaObs").textContent=obs.toFixed(2)+" nm";$("#velocity").textContent=Math.round(vel).toLocaleString()+" km/s";
+}
+function update(){
+ state.object=$("#objectType").value;state.temp=+$("#temperature").value;state.z=+$("#redshift").value;state.strength=+$("#strength").value;
+ $("#tempOut").textContent=state.temp.toLocaleString()+" K";$("#zOut").textContent=state.z.toFixed(3);$("#strengthOut").textContent=state.strength+"%";draw();
+}
+["objectType","temperature","redshift","strength"].forEach(id=>$("#"+id).addEventListener("input",update));
+document.querySelectorAll(".band").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".band").forEach(x=>x.classList.remove("active"));b.classList.add("active");state.band=b.dataset.band;state.csv=null;$("#csvStatus").textContent="已切换波段；当前显示合成示意曲线。";draw()}));
+$("#resetBtn").addEventListener("click",()=>{$("#objectType").value="star";$("#temperature").value=8500;$("#redshift").value=0;$("#strength").value=65;state.csv=null;update()});
+$("#csvFile").addEventListener("change",async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{const txt=await f.text(),rows=txt.split(/\r?\n/).filter(x=>x.trim()).map(x=>x.split(",").map(v=>v.trim()));const parsed=[];
+ for(const r of rows){if(r.length<2)continue;const x=Number(r[0]),y=Number(r[1]);if(Number.isFinite(x)&&Number.isFinite(y))parsed.push({x,y})}
+ if(parsed.length<2)throw new Error("至少需要两行有效数字数据。");state.csv=parsed;$("#csvStatus").textContent=`已读取 ${f.name}：${parsed.length} 个数据点。`;draw();
+ }catch(err){$("#csvStatus").textContent="读取失败："+err.message}
+});
+$("#clearCsv").addEventListener("click",()=>{$("#csvFile").value="";state.csv=null;$("#csvStatus").textContent="已清除导入数据，恢复合成示意曲线。";draw()});
+update();
+</script>
+</body></html>
